@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>दिव्यांग फाउंडेशन</title>
+    <!-- Tailwind CSS CDN for styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Supabase JS SDK: powers real admin login + database storage -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script>
+        // Custom Tailwind configuration for branding colors
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        ngoOrange: '#F59E0B',
+                        ngoGreen: '#10B981',
+                        ngoDark: '#1F2937'
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans">
+
+    <!-- 1. HEADER & NAVIGATION -->
+    <header class="bg-white shadow-md sticky top-0 z-50">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <!-- Logo / Title -->
+            <div class="flex items-center space-x-3">
+                <div class="bg-ngoOrange text-white p-2 rounded-full font-bold text-xl">DF</div>
+                <span class="text-xl font-bold text-ngoDark tracking-wide">दिव्यांग फाउंडेशन</span>
+            </div>
+            
+            <!-- Navigation Links -->
+            <nav class="hidden md:flex space-x-8 font-medium">
+                <a href="#home" class="text-ngoOrange border-b-2 border-ngoOrange pb-1">मुख्य पृष्ठ</a>
+                <a href="#about" class="text-gray-600 hover:text-ngoOrange transition">आमच्याबद्दल</a>
+                <a href="#work" class="text-gray-600 hover:text-ngoOrange transition">कार्य</a>
+                <a href="#events" class="text-gray-600 hover:text-ngoOrange transition">कार्यक्रम</a>
+                <a href="#gallery" class="text-gray-600 hover:text-ngoOrange transition">गॅलरी</a>
+                <a href="#donate" class="text-gray-600 hover:text-ngoOrange transition">देणगी</a>
+                <a href="#contact" class="text-gray-600 hover:text-ngoOrange transition">संपर्क</a>
+            </nav>
+
+            <!-- Action Buttons -->
+            <div class="flex items-center space-x-3">
+                <button onclick="openAdminLogin()" class="hidden md:inline-flex items-center text-gray-500 hover:text-ngoDark text-sm font-medium transition" title="अॅडमिन लॉगिन">
+                    🔒 अॅडमिन
+                </button>
+                <a href="#donate" class="bg-ngoOrange hover:bg-orange-600 text-white px-5 py-2 rounded-full text-sm font-semibold transition shadow-md">
+                    मदत करा
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 2. HERO SECTION -->
+    <section id="home" class="relative bg-gradient-to-r flow-root from-amber-500 to-orange-600 text-white py-24 px-6 text-center">
+        <div class="max-w-3xl mx-auto my-12">
+            <h1 class="text-4xl md:text-5xl font-extrabold mb-6 leading-tight">दिव्यांग फाउंडेशन</h1>
+            <p class="text-lg md:text-xl mb-8 opacity-90">
+                २०१२ पासून वंचित, घुमंतू-विमुक्त, आदिवासी आणि आर्थिकदृष्ट्या दुर्बल घटकांच्या सर्वांगीण विकासासाठी निरंतर कार्यरत.
+            </p>
+            <div class="space-x-4">
+                <a href="#about" class="bg-white text-orange-600 px-6 py-3 rounded-md font-bold shadow-lg hover:bg-gray-100 transition">अधिक माहिती</a>
+                <a href="#work" class="border-2 border-white text-white px-6 py-3 rounded-md font-bold hover:bg-white hover:text-orange-600 transition">आमचे काम</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. ABOUT US SECTION -->
+    <section id="about" class="py-16 px-6 container mx-auto max-w-5xl">
+        <div class="text-center mb-12">
+            <h2 class="text-3xl font-bold text-ngoDark relative inline-block pb-2">
+                आमच्याबद्दल (About Us)
+                <span class="absolute bottom-0 left-1/4 right-1/4 h-1 bg-ngoOrange rounded"></span>
+            </h2>
+        </div>
+        <div class="grid md:grid-cols-2 gap-10 items-center">
+            <div class="space-y-4 text-gray-600 leading-relaxed">
+                <p>
+                    संस्थेचा मुख्य उद्देश समाजातील उपेक्षित आणि वंचित घटकांना मुख्य प्रवाहात आणणे, तसेच त्यांना शिक्षण, कौशल्य विकास आणि रोजगाराच्या चांगल्या संधी उपलब्ध करून देणे हा आहे.
+                </p>
+                <p>
+                    गेल्या अनेक वर्षांपासून संस्था गरजू आणि गरीब विद्यार्थ्यांना शैक्षणिक साहित्य वाटप, सामाजिक जनजागृती मोहीम, महिला विकास कार्यक्रम, आरोग्य शिबिर आणि विविध जनकल्याणकारी उपक्रमांच्या माध्यमातून समाजसेवा करत आहे.
+                </p>
+            </div>
+            <!-- Placeholder for NGO Image -->
+            <div class="bg-gray-200 h-64 rounded-xl flex items-center justify-center text-gray-400 border-2 border-dashed border-gray-300 shadow-inner">
+                [ संस्थेचा फोटो / Image Placeholder ]
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. OUR WORK / FOCUS AREAS -->
+    <section id="work" class="bg-gray-100 py-16 px-6">
+        <div class="container mx-auto max-w-5xl">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-ngoDark relative inline-block pb-2">
+                    आमचे कार्य (Our Work)
+                    <span class="absolute bottom-0 left-1/4 right-1/4 h-1 bg-ngoOrange rounded"></span>
+                </h2>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Card 1 -->
+                <div class="bg-white p-6 rounded-xl shadow-md border-t-4 border-ngoOrange">
+                    <div class="text-3xl mb-4">📚</div>
+                    <h3 class="text-xl font-bold mb-2 text-ngoDark">शिक्षण प्रसार</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">वंचित व भटक्या समाजातील मुलांसाठी शैक्षणिक साहित्य वाटप आणि मोफत मार्गदर्शनाचे आयोजन करणे.</p>
+                </div>
+                <!-- Card 2 -->
+                <div class="bg-white p-6 rounded-xl shadow-md border-t-4 border-ngoGreen">
+                    <div class="text-3xl mb-4">👩‍💼</div>
+                    <h3 class="text-xl font-bold mb-2 text-ngoDark">महिला सक्षमीकरण</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">महिलांना आर्थिकदृष्ट्या स्वावलंबी बनवण्यासाठी कौशल्य विकास आणि स्वयंरोजगार प्रशिक्षण देणे.</p>
+                </div>
+                <!-- Card 3 -->
+                <div class="bg-white p-6 rounded-xl shadow-md border-t-4 border-blue-500">
+                    <div class="text-3xl mb-4">🏥</div>
+                    <h3 class="text-xl font-bold mb-2 text-ngoDark">आरोग्य व जनजागृती</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">दुर्गम भागात मोफत आरोग्य शिबिरे आयोजित करणे आणि सामाजिक हक्कांबद्दल जागरूकता निर्माण करणे.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4B. EVENTS SECTION (populated by admin) -->
+    <section id="events" class="py-16 px-6 container mx-auto max-w-5xl">
+        <div class="text-center mb-12">
+            <h2 class="text-3xl font-bold text-ngoDark relative inline-block pb-2">
+                आगामी व मागील कार्यक्रम (Events)
+                <span class="absolute bottom-0 left-1/4 right-1/4 h-1 bg-ngoOrange rounded"></span>
+            </h2>
+        </div>
+
+        <div id="eventsGrid" class="grid md:grid-cols-3 gap-8">
+            <!-- Events injected here by JS -->
+        </div>
+
+        <p id="noEventsMsg" class="text-center text-gray-400 italic hidden">
+            सध्या कोणतेही कार्यक्रम प्रकाशित केलेले नाहीत. लवकरच अपडेट्स पाहा.
+        </p>
+    </section>
+
+    <!-- 5. GALLERY SECTION -->
+    <section id="gallery" class="py-16 px-6 container mx-auto max-w-5xl">
+        <div class="text-center mb-12">
+            <h2 class="text-3xl font-bold text-ngoDark relative inline-block pb-2">
+                गॅलरी (Gallery)
+                <span class="absolute bottom-0 left-1/4 right-1/4 h-1 bg-ngoOrange rounded"></span>
+            </h2>
+        </div>
+        
+        <!-- Responsive Grid for Images -->
+        <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+            <div class="bg-gray-300 h-48 rounded-lg flex items-center justify-center text-gray-500">[ फोटो १ ]</div>
+            <div class="bg-gray-300 h-48 rounded-lg flex items-center justify-center text-gray-500">[ फोटो २ ]</div>
+            <div class="bg-gray-300 h-48 rounded-lg flex items-center justify-center text-gray-500">[ फोटो ३ ]</div>
+            <div class="bg-gray-300 h-48 rounded-lg flex items-center justify-center text-gray-500">[ फोटो ४ ]</div>
+            <div class="bg-gray-300 h-48 rounded-lg flex items-center justify-center text-gray-500">[ फोटो ५ ]</div>
+            <div class="bg-gray-300 h-48 rounded-lg flex items-center justify-center text-gray-500">[ फोटो ६ ]</div>
+        </div>
+    </section>
+
+    <!-- 5B. DONATION SECTION -->
+    <section id="donate" class="py-16 px-6 bg-gradient-to-br from-orange-50 to-green-50">
+        <div class="container mx-auto max-w-5xl">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-ngoDark relative inline-block pb-2">
+                    देणगी द्या (Donate)
+                    <span class="absolute bottom-0 left-1/4 right-1/4 h-1 bg-ngoGreen rounded"></span>
+                </h2>
+                <p class="text-gray-600 mt-4 max-w-2xl mx-auto">
+                    आपली प्रत्येक देणगी वंचित आणि गरजू घटकांच्या आयुष्यात सकारात्मक बदल घडवते. खालीलपैकी कोणत्याही पर्यायाने आपण मदत करू शकता.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Quick / Other donation card -->
+                <div class="bg-white rounded-xl shadow-md p-6">
+                    <!-- Tabs -->
+                    <div class="flex border-b mb-6">
+                        <button id="tabQuickBtn" onclick="switchDonateTab('quick')" class="flex-1 py-2 font-semibold text-ngoOrange border-b-2 border-ngoOrange">ठराविक रक्कम</button>
+                        <button id="tabOtherBtn" onclick="switchDonateTab('other')" class="flex-1 py-2 font-semibold text-gray-400 border-b-2 border-transparent">इतर रक्कम (Other)</button>
+                    </div>
+
+                    <!-- Quick amounts tab -->
+                    <div id="tabQuick">
+                        <div class="grid grid-cols-3 gap-3 mb-6">
+                            <button onclick="selectAmount(101)" class="donateAmountBtn border-2 border-gray-200 rounded-lg py-3 font-bold hover:border-ngoOrange transition">₹101</button>
+                            <button onclick="selectAmount(501)" class="donateAmountBtn border-2 border-gray-200 rounded-lg py-3 font-bold hover:border-ngoOrange transition">₹501</button>
+                            <button onclick="selectAmount(1001)" class="donateAmountBtn border-2 border-gray-200 rounded-lg py-3 font-bold hover:border-ngoOrange transition">₹1001</button>
+                            <button onclick="selectAmount(2100)" class="donateAmountBtn border-2 border-gray-200 rounded-lg py-3 font-bold hover:border-ngoOrange transition">₹2100</button>
+                            <button onclick="selectAmount(5100)" class="donateAmountBtn border-2 border-gray-200 rounded-lg py-3 font-bold hover:border-ngoOrange transition">₹5100</button>
+                            <button onclick="selectAmount(11000)" class="donateAmountBtn border-2 border-gray-200 rounded-lg py-3 font-bold hover:border-ngoOrange transition">₹11000</button>
+                        </div>
+                    </div>
+
+                    <!-- Other amount tab -->
+                    <div id="tabOther" class="hidden mb-6">
+                        <label class="block text-xs font-semibold uppercase text-gray-500 mb-1">तुमची रक्कम प्रविष्ट करा (₹)</label>
+                        <input type="number" id="otherAmountInput" min="1" placeholder="उदा. ७५०" class="w-full p-3 border-2 border-gray-200 rounded-lg focus:outline-none focus:border-ngoOrange text-lg font-bold" oninput="selectAmount(this.value, true)">
+                    </div>
+
+                    <div class="bg-gray-50 rounded-lg p-4 text-center mb-4">
+                        <p class="text-sm text-gray-500">निवडलेली रक्कम</p>
+                        <p id="selectedAmountDisplay" class="text-2xl font-extrabold text-ngoDark">₹0</p>
+                    </div>
+
+                    <button onclick="proceedDonation()" class="w-full bg-ngoGreen hover:bg-emerald-600 text-white py-3 rounded-lg font-bold shadow-md transition">
+                        देणगी द्या
+                    </button>
+                    <p class="text-xs text-gray-400 text-center mt-3">देणगी ऑनलाइन पेमेंट गेटवे किंवा शेजारील QR कोडद्वारे स्वीकारली जाते.</p>
+                </div>
+
+                <!-- QR code card -->
+                <div class="bg-white rounded-xl shadow-md p-6 flex flex-col items-center justify-center text-center">
+                    <h3 class="text-lg font-bold text-ngoDark mb-4">QR कोड स्कॅन करून देणगी द्या</h3>
+                    <!-- Blank placeholder space for the foundation's QR code -->
+                    <div id="qrPlaceholder" class="w-56 h-56 bg-gray-50 border-2 border-dashed border-gray-300 rounded-xl flex items-center justify-center text-gray-400 text-sm p-4">
+                        [ येथे फाउंडेशनचा QR कोड टाका ]
+                    </div>
+                    <p class="text-xs text-gray-400 mt-4 max-w-xs">
+                        अॅडमिन पॅनलमधून QR कोड इमेज अपलोड करून ही जागा भरता येईल.
+                    </p>
+                    <div class="mt-6 text-sm text-gray-600 space-y-1">
+                        <p><strong>Bank Name:</strong> ______________</p>
+                        <p><strong>Account No.:</strong> ______________</p>
+                        <p><strong>IFSC Code:</strong> ______________</p>
+                        <p><strong>UPI ID:</strong> ______________</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. CONTACT US SECTION -->
+    <section id="contact" class="bg-ngoDark text-white py-16 px-6">
+        <div class="container mx-auto max-w-4xl grid md:grid-cols-2 gap-10">
+            <div>
+                <h2 class="text-3xl font-bold mb-4 text-ngoOrange">संपर्क साधा</h2>
+                <p class="text-gray-400 mb-6">आमच्या मोहिमेत सामील होण्यासाठी किंवा कोणत्याही चौकशीसाठी खालील माहितीद्वारे संपर्क करा.</p>
+                
+                <div class="space-y-4 font-light text-gray-300">
+                    <p>📍 <strong>पत्ता:</strong> महाराष्ट्र, भारत</p>
+                    <p>📞 <strong>फोन:</strong> +९१ XXXXXXXXXX</p>
+                    <p>✉️ <strong>ईमेल:</strong> info@bhatkengo.org</p>
+                </div>
+            </div>
+            
+            <!-- Quick Contact Form -->
+            <form class="bg-white p-6 rounded-xl text-gray-800 space-y-4 shadow-lg">
+                <h3 class="text-lg font-bold text-ngoDark mb-2">थेट संदेश पाठवा</h3>
+                <div>
+                    <label class="block text-xs font-semibold uppercase text-gray-500 mb-1">नाव</label>
+                    <input type="text" class="w-full p-2 border rounded focus:outline-none focus:border-ngoOrange" placeholder="तुमचे नाव">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold uppercase text-gray-500 mb-1">ईमेल / फोन</label>
+                    <input type="text" class="w-full p-2 border rounded focus:outline-none focus:border-ngoOrange" placeholder="संपर्क क्रमांक">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold uppercase text-gray-500 mb-1">संदेश</label>
+                    <textarea class="w-full p-2 border rounded h-24 focus:outline-none focus:border-ngoOrange" placeholder="तुमचा संदेश..."></textarea>
+                </div>
+                <button type="button" class="w-full bg-ngoOrange text-white py-2 rounded font-bold hover:bg-orange-600 transition">संदेश पाठवा</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- 7. FOOTER -->
+    <footer class="bg-gray-950 text-gray-500 text-center py-6 text-sm border-t border-gray-900">
+        <p>© 2026 भटके विमुक्त सामाजिक संस्था. सर्व हक्क सुरक्षित.</p>
+        <button onclick="openAdminLogin()" class="mt-2 text-xs text-gray-600 hover:text-gray-300 underline">अॅडमिन लॉगिन</button>
+    </footer>
+
+    <!-- 8. ADMIN LOGIN MODAL -->
+    <div id="adminLoginModal" class="hidden fixed inset-0 bg-black/60 z-[100] flex items-center justify-center p-4">
+        <div class="bg-white rounded-xl shadow-2xl w-full max-w-sm p-6 relative">
+            <button onclick="closeAdminLogin()" class="absolute top-3 right-4 text-gray-400 hover:text-gray-700 text-xl leading-none">&times;</button>
+            <h3 class="text-xl font-bold text-ngoDark mb-1">अॅडमिन लॉगिन</h3>
+            <p class="text-xs text-gray-400 mb-5">फक्त संस्थेच्या अधिकृत प्रशासकांसाठी</p>
+
+            <div class="space-y-3">
+                <div>
+                    <label class="block text-xs font-semibold uppercase text-gray-500 mb-1">ईमेल</label>
+                    <input type="email" id="adminEmail" class="w-full p-2 border rounded focus:outline-none focus:border-ngoOrange" placeholder="admin@yourdomain.org">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold uppercase text-gray-500 mb-1">पासवर्ड</label>
+                    <input type="password" id="adminPassword" class="w-full p-2 border rounded focus:outline-none focus:border-ngoOrange" placeholder="••••••••">
+                </div>
+                <p id="adminLoginError" class="hidden text-red-500 text-xs">चुकीचा ईमेल किंवा पासवर्ड.</p>
+                <button id="adminLoginBtn" onclick="attemptAdminLogin()" class="w-full bg-ngoOrange hover:bg-orange-600 text-white py-2 rounded font-bold transition">लॉगिन करा</button>
+            </div>
+            <p class="text-[11px] text-gray-400 mt-4 leading-relaxed">
+                हा लॉगिन Supabase Authentication द्वारे सुरक्षित केला आहे. तुमचा अॅडमिन ईमेल/पासवर्ड Supabase डॅशबोर्डच्या Authentication → Users मध्ये तयार करा.
+            </p>
+        </div>
+    </div>
+
+    <!-- 9. ADMIN DASHBOARD (hidden until login) -->
+    <div id="adminDashboard" class="hidden fixed inset-0 bg-gray-100 z-[90] overflow-y-auto">
+        <div class="bg-ngoDark text-white sticky top-0 z-10 shadow-md">
+            <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+                <h2 class="text-xl font-bold">🛠️ अॅडमिन पॅनल — दिव्यांग फाउंडेशन</h2>
+                <div class="space-x-3">
+                    <button onclick="closeAdminDashboard()" class="bg-gray-700 hover:bg-gray-600 px-4 py-2 rounded text-sm font-semibold transition">साइट पहा</button>
+                    <button onclick="adminLogout()" class="bg-red-600 hover:bg-red-700 px-4 py-2 rounded text-sm font-semibold transition">लॉगआउट</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="container mx-auto px-6 py-8 max-w-6xl">
+
+            <!-- Admin Tabs -->
+            <div class="flex space-x-2 mb-8 border-b">
+                <button id="adminTabEventsBtn" onclick="switchAdminTab('eventsTab')" class="px-5 py-3 font-semibold text-ngoOrange border-b-2 border-ngoOrange">कार्यक्रम व्यवस्थापन</button>
+                <button id="adminTabPaymentsBtn" onclick="switchAdminTab('paymentsTab')" class="px-5 py-3 font-semibold text-gray-400 border-b-2 border-transparent">देणगी पेमेंट्स</button>
+                <button id="adminTabQrBtn" onclick="switchAdminTab('qrTab')" class="px-5 py-3 font-semibold text-gray-400 border-b-2 border-transparent">QR कोड सेटिंग</button>
+            </div>
+
+            <!-- EVENTS TAB -->
+            <div id="eventsTab">
+                <div class="grid md:grid-cols-3 gap-8">
+                    <!-- Add event form -->
+                    <div class="bg-white rounded-xl shadow-md p-6 md:col-span-1 h-fit">
+                        <h3 class="text-lg font-bold text-ngoDark mb-4">+ नवीन कार्यक्रम जोडा</h3>
+                        <div class="space-y-3">
+                            <div>
+                                <label class="block text-xs font-semibold uppercase text-gray-500 mb-1">कार्यक्रमाचे नाव</label>
+                                <input type="text" id="eventTitle" class="w-full p-2 border rounded focus:outline-none focus:border-ngoOrange" placeholder="उदा. आरोग्य शिबिर">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold uppercase text-gray-500 mb-1">तारीख</label>
+                                <input type="date" id="eventDate" class="w-full p-2 border rounded focus:outline-none focus:border-ngoOrange">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold uppercase text-gray-500 mb-1">वर्णन</label>
+                                <textarea id="eventDescription" class="w-full p-2 border rounded h-20 focus:outline-none focus:border-ngoOrange" placeholder="कार्यक्रमाबद्दल थोडक्यात..."></textarea>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold uppercase text-gray-500 mb-1">फोटो अपलोड करा</label>
+                                <input type="file" id="eventImage" accept="image/*" class="w-full text-sm">
+                                <img id="eventImagePreview" class="hidden mt-2 h-24 rounded border object-cover">
+                            </div>
+                            <button onclick="addEvent()" class="w-full bg-ngoOrange hover:bg-orange-600 text-white py-2 rounded font-bold transition">कार्यक्रम प्रकाशित करा</button>
+                            <p id="eventFormMsg" class="hidden text-xs text-center"></p>
+                        </div>
+                    </div>
+
+                    <!-- Existing events list -->
+                    <div class="md:col-span-2">
+                        <h3 class="text-lg font-bold text-ngoDark mb-4">प्रकाशित कार्यक्रम</h3>
+                        <div id="adminEventsList" class="space-y-3">
+                            <!-- Injected by JS -->
+                        </div>
+                        <p id="adminNoEventsMsg" class="text-gray-400 italic hidden">अद्याप कोणतेही कार्यक्रम जोडलेले नाहीत.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PAYMENTS TAB -->
+            <div id="paymentsTab" class="hidden">
+                <div class="bg-white rounded-xl shadow-md p-6 mb-6">
+                    <div class="grid sm:grid-cols-3 gap-4 text-center">
+                        <div class="bg-orange-50 rounded-lg p-4">
+                            <p class="text-xs text-gray-500 uppercase font-semibold">एकूण देणगी</p>
+                            <p id="statTotalAmount" class="text-2xl font-extrabold text-ngoOrange">₹0</p>
+                        </div>
+                        <div class="bg-green-50 rounded-lg p-4">
+                            <p class="text-xs text-gray-500 uppercase font-semibold">एकूण देणगीदार</p>
+                            <p id="statTotalDonors" class="text-2xl font-extrabold text-ngoGreen">0</p>
+                        </div>
+                        <div class="bg-blue-50 rounded-lg p-4">
+                            <p class="text-xs text-gray-500 uppercase font-semibold">या महिन्यातील देणगी</p>
+                            <p id="statMonthAmount" class="text-2xl font-extrabold text-blue-600">₹0</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-md p-6 overflow-x-auto">
+                    <h3 class="text-lg font-bold text-ngoDark mb-4">देणगीदारांचे तपशील</h3>
+                    <table class="w-full text-sm text-left">
+                        <thead>
+                            <tr class="border-b text-gray-500 uppercase text-xs">
+                                <th class="py-2 pr-4">नाव</th>
+                                <th class="py-2 pr-4">रक्कम</th>
+                                <th class="py-2 pr-4">तारीख</th>
+                                <th class="py-2 pr-4">पेमेंट मोड</th>
+                                <th class="py-2 pr-4">स्थिती</th>
+                            </tr>
+                        </thead>
+                        <tbody id="paymentsTableBody">
+                            <!-- Injected by JS -->
+                        </tbody>
+                    </table>
+                    <p class="text-[11px] text-gray-400 mt-4">
+                        टीप: ही डेमो पेमेंट माहिती आहे. प्रत्यक्ष व्यवहार तपशील दाखवण्यासाठी पेमेंट गेटवे (उदा. Razorpay/UPI) सोबत बॅकएंड जोडणी आवश्यक आहे.
+                    </p>
+                </div>
+            </div>
+
+            <!-- QR SETTINGS TAB -->
+            <div id="qrTab" class="hidden">
+                <div class="bg-white rounded-xl shadow-md p-6 max-w-md">
+                    <h3 class="text-lg font-bold text-ngoDark mb-4">देणगी QR कोड अपडेट करा</h3>
+                    <label class="block text-xs font-semibold uppercase text-gray-500 mb-1">QR कोड इमेज अपलोड करा</label>
+                    <input type="file" id="qrUploadInput" accept="image/*" class="w-full text-sm mb-4">
+                    <div class="flex justify-center">
+                        <img id="qrPreviewAdmin" class="hidden w-48 h-48 object-contain border rounded">
+                    </div>
+                    <button onclick="updateQrCode()" class="w-full mt-4 bg-ngoGreen hover:bg-emerald-600 text-white py-2 rounded font-bold transition">QR कोड सेव्ह करा</button>
+                    <p class="text-[11px] text-gray-400 mt-3">अपलोड केलेला QR कोड "देणगी" विभागात लगेच दिसेल.</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- 10. APP SCRIPT -->
+    <script>
+        // =====================================================================
+        // SUPABASE SETUP — fill these in with your own project's values.
+        // Find them in your Supabase dashboard: Project Settings → API
+        // These two values are meant to be public (they are safe to ship in
+        // client-side code); real security comes from the Row Level Security
+        // (RLS) policies you set on your tables, not from hiding these.
+        // =====================================================================
+        const SUPABASE_URL = "https://YOUR-PROJECT-ID.supabase.co";
+        const SUPABASE_ANON_KEY = "YOUR-ANON-PUBLIC-KEY";
+
+        const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
+            auth: {
+                // Session persistence normally uses browser storage. Kept off
+                // here for compatibility with sandboxed previews; once you
+                // host this file on your own domain you can set this to
+                // `true` so admins stay logged in across page refreshes.
+                persistSession: false
+            }
+        });
+
+        let events = [];
+        let payments = [];
+        let selectedDonationAmount = 0;
+        let currentAdminUser = null;
+
+        // ---------- ADMIN LOGIN ----------
+        function openAdminLogin() {
+            document.getElementById('adminLoginModal').classList.remove('hidden');
+        }
+        function closeAdminLogin() {
+            document.getElementById('adminLoginModal').classList.add('hidden');
+            document.getElementById('adminLoginError').classList.add('hidden');
+        }
+
+        async function attemptAdminLogin() {
+            const email = document.getElementById('adminEmail').value.trim();
+            const password = document.getElementById('adminPassword').value;
+            const btn = document.getElementById('adminLoginBtn');
+            const errorMsg = document.getElementById('adminLoginError');
+
+            errorMsg.classList.add('hidden');
+            btn.disabled = true;
+            btn.textContent = "लॉगिन होत आहे...";
+
+            if (SUPABASE_URL.includes('YOUR-PROJECT-ID') || SUPABASE_ANON_KEY.includes('YOUR-ANON')) {
+                btn.disabled = false;
+                btn.textContent = "लॉगिन करा";
+                errorMsg.textContent = "SUPABASE_URL / SUPABASE_ANON_KEY अजून बदलेले नाहीत — script मध्ये तुमचे खरे values टाका.";
+                errorMsg.classList.remove('hidden');
+                return;
+            }
+
+            try {
+                const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
+
+                btn.disabled = false;
+                btn.textContent = "लॉगिन करा";
+
+                if (error) {
+                    console.error('Supabase login error:', error);
+                    errorMsg.textContent = "लॉगिन अयशस्वी: " + error.message;
+                    errorMsg.classList.remove('hidden');
+                    return;
+                }
+
+                currentAdminUser = data.user;
+                closeAdminLogin();
+                document.getElementById('adminDashboard').classList.remove('hidden');
+                document.body.style.overflow = 'hidden';
+                await loadEventsFromDB();
+                await loadPaymentsFromDB();
+            } catch (err) {
+                // Network/CORS failures (e.g. opening this file directly via
+                // file://, or an unreachable Supabase URL) land here instead
+                // of hanging forever.
+                console.error('Login request failed:', err);
+                btn.disabled = false;
+                btn.textContent = "लॉगिन करा";
+                errorMsg.textContent = "नेटवर्क त्रुटी — Supabase पर्यंत पोहोचता आले नाही. हे पेज file:// ऐवजी http(s) सर्व्हरवरून उघडा आणि तुमचे SUPABASE_URL/KEY बरोबर आहेत का तपासा.";
+                errorMsg.classList.remove('hidden');
+            }
+        }
+
+        async function adminLogout() {
+            await supabaseClient.auth.signOut();
+            currentAdminUser = null;
+            document.getElementById('adminDashboard').classList.add('hidden');
+            document.body.style.overflow = '';
+            document.getElementById('adminEmail').value = '';
+            document.getElementById('adminPassword').value = '';
+        }
+        function closeAdminDashboard() {
+            document.getElementById('adminDashboard').classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        // ---------- ADMIN TABS ----------
+        function switchAdminTab(tabId) {
+            ['eventsTab', 'paymentsTab', 'qrTab'].forEach(id => {
+                document.getElementById(id).classList.toggle('hidden', id !== tabId);
+            });
+            const btnMap = { eventsTab: 'adminTabEventsBtn', paymentsTab: 'adminTabPaymentsBtn', qrTab: 'adminTabQrBtn' };
+            Object.values(btnMap).forEach(id => {
+                document.getElementById(id).classList.remove('text-ngoOrange', 'border-ngoOrange');
+                document.getElementById(id).classList.add('text-gray-400', 'border-transparent');
+            });
+            document.getElementById(btnMap[tabId]).classList.add('text-ngoOrange', 'border-ngoOrange');
+            document.getElementById(btnMap[tabId]).classList.remove('text-gray-400', 'border-transparent');
+        }
+
+        // ---------- EVENTS ----------
+        document.addEventListener('DOMContentLoaded', () => {
+            const imgInput = document.getElementById('eventImage');
+            if (imgInput) {
+                imgInput.addEventListener('change', function () {
+                    const file = this.files[0];
+                    if (!file) return;
+                    const reader = new FileReader();
+                    reader.onload = e => {
+                        const preview = document.getElementById('eventImagePreview');
+                        preview.src = e.target.result;
+                        preview.classList.remove('hidden');
+                    };
+                    reader.readAsDataURL(file);
+                });
+            }
+            const qrInput = document.getElementById('qrUploadInput');
+            if (qrInput) {
+                qrInput.addEventListener('change', function () {
+                    const file = this.files[0];
+                    if (!file) return;
+                    const reader = new FileReader();
+                    reader.onload = e => {
+                        const preview = document.getElementById('qrPreviewAdmin');
+                        preview.src = e.target.result;
+                        preview.classList.remove('hidden');
+                    };
+                    reader.readAsDataURL(file);
+                });
+            }
+            // Public data doesn't need login — loads for every visitor
+            loadEventsFromDB();
+            loadQrSetting();
+        });
+
+        // Fetch events from the `events` table (readable by everyone via RLS)
+        async function loadEventsFromDB() {
+            const { data, error } = await supabaseClient
+                .from('events')
+                .select('*')
+                .order('event_date', { ascending: true });
+
+            if (error) {
+                console.error('Error loading events:', error.message);
+                return;
+            }
+            events = data || [];
+            renderPublicEvents();
+            if (currentAdminUser) renderAdminEvents();
+        }
+
+        async function addEvent() {
+            const title = document.getElementById('eventTitle').value.trim();
+            const date = document.getElementById('eventDate').value;
+            const description = document.getElementById('eventDescription').value.trim();
+            const fileInput = document.getElementById('eventImage');
+            const file = fileInput.files[0];
+            const msg = document.getElementById('eventFormMsg');
+            const previewImg = document.getElementById('eventImagePreview');
+
+            if (!title || !date) {
+                msg.textContent = "कृपया कार्यक्रमाचे नाव आणि तारीख भरा.";
+                msg.className = "text-xs text-center text-red-500";
+                msg.classList.remove('hidden');
+                return;
+            }
+
+            msg.textContent = "प्रकाशित करत आहे...";
+            msg.className = "text-xs text-center text-gray-500";
+            msg.classList.remove('hidden');
+
+            let imageUrl = null;
+            if (file) {
+                const filePath = `${Date.now()}-${file.name}`;
+                const { error: uploadError } = await supabaseClient
+                    .storage
+                    .from('event-images')
+                    .upload(filePath, file);
+
+                if (uploadError) {
+                    msg.textContent = "फोटो अपलोड अयशस्वी: " + uploadError.message;
+                    msg.className = "text-xs text-center text-red-500";
+                    return;
+                }
+                const { data: publicUrlData } = supabaseClient
+                    .storage
+                    .from('event-images')
+                    .getPublicUrl(filePath);
+                imageUrl = publicUrlData.publicUrl;
+            }
+
+            const { error: insertError } = await supabaseClient
+                .from('events')
+                .insert([{ title, event_date: date, description, image_url: imageUrl }]);
+
+            if (insertError) {
+                msg.textContent = "जतन अयशस्वी: " + insertError.message;
+                msg.className = "text-xs text-center text-red-500";
+                return;
+            }
+
+            document.getElementById('eventTitle').value = '';
+            document.getElementById('eventDate').value = '';
+            document.getElementById('eventDescription').value = '';
+            fileInput.value = '';
+            previewImg.classList.add('hidden');
+
+            msg.textContent = "कार्यक्रम यशस्वीरित्या प्रकाशित झाला ✅";
+            msg.className = "text-xs text-center text-ngoGreen";
+
+            await loadEventsFromDB();
+        }
+
+        async function deleteEvent(id) {
+            const { error } = await supabaseClient.from('events').delete().eq('id', id);
+            if (error) {
+                alert("हटवताना त्रुटी: " + error.message);
+                return;
+            }
+            await loadEventsFromDB();
+        }
+
+        function renderAdminEvents() {
+            const list = document.getElementById('adminEventsList');
+            const noMsg = document.getElementById('adminNoEventsMsg');
+            list.innerHTML = '';
+            if (events.length === 0) {
+                noMsg.classList.remove('hidden');
+                return;
+            }
+            noMsg.classList.add('hidden');
+            events.slice().reverse().forEach(ev => {
+                const row = document.createElement('div');
+                row.className = "bg-white rounded-lg shadow-sm p-4 flex items-center justify-between gap-4";
+                row.innerHTML = `
+                    <div class="flex items-center gap-4 min-w-0">
+                        ${ev.image_url ? `<img src="${ev.image_url}" class="w-16 h-16 object-cover rounded-lg flex-shrink-0">` : `<div class="w-16 h-16 bg-gray-100 rounded-lg flex items-center justify-center text-gray-300 text-xs flex-shrink-0">फोटो नाही</div>`}
+                        <div class="min-w-0">
+                            <p class="font-bold text-ngoDark truncate">${escapeHtml(ev.title)}</p>
+                            <p class="text-xs text-gray-500">${ev.event_date}</p>
+                            <p class="text-xs text-gray-400 truncate max-w-xs">${escapeHtml(ev.description || '')}</p>
+                        </div>
+                    </div>
+                    <button onclick="deleteEvent('${ev.id}')" class="text-red-500 hover:text-red-700 text-sm font-semibold flex-shrink-0">हटवा</button>
+                `;
+                list.appendChild(row);
+            });
+        }
+
+        function renderPublicEvents() {
+            const grid = document.getElementById('eventsGrid');
+            const noMsg = document.getElementById('noEventsMsg');
+            grid.innerHTML = '';
+            if (events.length === 0) {
+                noMsg.classList.remove('hidden');
+                return;
+            }
+            noMsg.classList.add('hidden');
+            events.slice().reverse().forEach(ev => {
+                const card = document.createElement('div');
+                card.className = "bg-white rounded-xl shadow-md overflow-hidden border-t-4 border-ngoOrange";
+                card.innerHTML = `
+                    ${ev.image_url
+                        ? `<img src="${ev.image_url}" class="w-full h-40 object-cover">`
+                        : `<div class="w-full h-40 bg-gray-100 flex items-center justify-center text-gray-300">फोटो उपलब्ध नाही</div>`}
+                    <div class="p-5">
+                        <p class="text-xs text-ngoOrange font-semibold mb-1">${formatDate(ev.event_date)}</p>
+                        <h3 class="text-lg font-bold text-ngoDark mb-2">${escapeHtml(ev.title)}</h3>
+                        <p class="text-gray-600 text-sm leading-relaxed">${escapeHtml(ev.description || '')}</p>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function formatDate(dateStr) {
+            if (!dateStr) return '';
+            const d = new Date(dateStr);
+            if (isNaN(d)) return dateStr;
+            return d.toLocaleDateString('mr-IN', { day: 'numeric', month: 'long', year: 'numeric' });
+        }
+
+        function escapeHtml(str) {
+            const div = document.createElement('div');
+            div.textContent = str;
+            return div.innerHTML;
+        }
+
+        // ---------- PAYMENTS ----------
+        // Only loaded once an admin is logged in — RLS restricts this table
+        // to authenticated users only (see setup.sql).
+        async function loadPaymentsFromDB() {
+            const { data, error } = await supabaseClient
+                .from('payments')
+                .select('*')
+                .order('payment_date', { ascending: false });
+
+            if (error) {
+                console.error('Error loading payments:', error.message);
+                payments = [];
+            } else {
+                payments = data || [];
+            }
+            renderPayments();
+        }
+
+        function renderPayments() {
+            const tbody = document.getElementById('paymentsTableBody');
+            tbody.innerHTML = '';
+            let total = 0;
+            let monthTotal = 0;
+            const currentMonth = new Date().toISOString().slice(0, 7);
+
+            payments.forEach(p => {
+                total += Number(p.amount);
+                if ((p.payment_date || '').slice(0, 7) === currentMonth) monthTotal += Number(p.amount);
+                const tr = document.createElement('tr');
+                tr.className = "border-b last:border-0";
+                tr.innerHTML = `
+                    <td class="py-2 pr-4">${escapeHtml(p.donor_name)}</td>
+                    <td class="py-2 pr-4 font-semibold">₹${Number(p.amount).toLocaleString('en-IN')}</td>
+                    <td class="py-2 pr-4">${formatDate(p.payment_date)}</td>
+                    <td class="py-2 pr-4">${escapeHtml(p.mode || '')}</td>
+                    <td class="py-2 pr-4"><span class="bg-green-100 text-green-700 px-2 py-0.5 rounded-full text-xs font-semibold">${escapeHtml(p.status || '')}</span></td>
+                `;
+                tbody.appendChild(tr);
+            });
+
+            document.getElementById('statTotalAmount').textContent = `₹${total.toLocaleString('en-IN')}`;
+            document.getElementById('statTotalDonors').textContent = payments.length;
+            document.getElementById('statMonthAmount').textContent = `₹${monthTotal.toLocaleString('en-IN')}`;
+
+            if (payments.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="5" class="py-6 text-center text-gray-400 italic">अद्याप कोणतीही देणगी नोंद नाही.</td></tr>`;
+            }
+        }
+
+        // ---------- DONATION TABS (public) ----------
+        function switchDonateTab(tab) {
+            const isQuick = tab === 'quick';
+            document.getElementById('tabQuick').classList.toggle('hidden', !isQuick);
+            document.getElementById('tabOther').classList.toggle('hidden', isQuick);
+            document.getElementById('tabQuickBtn').classList.toggle('text-ngoOrange', isQuick);
+            document.getElementById('tabQuickBtn').classList.toggle('border-ngoOrange', isQuick);
+            document.getElementById('tabQuickBtn').classList.toggle('text-gray-400', !isQuick);
+            document.getElementById('tabOtherBtn').classList.toggle('text-ngoOrange', !isQuick);
+            document.getElementById('tabOtherBtn').classList.toggle('border-ngoOrange', !isQuick);
+            document.getElementById('tabOtherBtn').classList.toggle('text-gray-400', isQuick);
+            selectedDonationAmount = 0;
+            document.getElementById('selectedAmountDisplay').textContent = '₹0';
+            document.querySelectorAll('.donateAmountBtn').forEach(b => b.classList.remove('border-ngoOrange', 'bg-orange-50'));
+        }
+
+        function selectAmount(amount, fromInput) {
+            selectedDonationAmount = Number(amount) || 0;
+            document.getElementById('selectedAmountDisplay').textContent = `₹${selectedDonationAmount.toLocaleString('en-IN')}`;
+            if (!fromInput) {
+                document.querySelectorAll('.donateAmountBtn').forEach(b => b.classList.remove('border-ngoOrange', 'bg-orange-50'));
+                event.target.classList.add('border-ngoOrange', 'bg-orange-50');
+            }
+        }
+
+        function proceedDonation() {
+            if (!selectedDonationAmount || selectedDonationAmount <= 0) {
+                alert('कृपया आधी देणगीची रक्कम निवडा किंवा प्रविष्ट करा.');
+                return;
+            }
+            alert(`₹${selectedDonationAmount.toLocaleString('en-IN')} च्या देणगीसाठी धन्यवाद! कृपया पुढील पेमेंट गेटवे/QR कोडद्वारे व्यवहार पूर्ण करा.\n\n(टीप: वास्तविक पेमेंट प्रक्रिया पूर्ण करण्यासाठी आणि तो व्यवहार आपोआप "payments" टेबलमध्ये नोंदवण्यासाठी Razorpay/UPI सारखी गेटवे जोडणी आवश्यक आहे.)`);
+        }
+
+        // ---------- QR CODE ----------
+        // Stored as a single row in the `settings` table so it's shared
+        // across every visitor, not just the admin's own browser.
+        async function loadQrSetting() {
+            const { data, error } = await supabaseClient
+                .from('settings')
+                .select('value')
+                .eq('key', 'qr_code_url')
+                .maybeSingle();
+
+            if (!error && data && data.value) {
+                const publicPlaceholder = document.getElementById('qrPlaceholder');
+                publicPlaceholder.innerHTML = `<img src="${data.value}" class="w-full h-full object-contain rounded-xl">`;
+                publicPlaceholder.classList.remove('border-dashed', 'border-gray-300', 'text-gray-400');
+            }
+        }
+
+        async function updateQrCode() {
+            const fileInput = document.getElementById('qrUploadInput');
+            const file = fileInput.files[0];
+            if (!file) {
+                alert('कृपया आधी QR कोड इमेज अपलोड करा.');
+                return;
+            }
+
+            const filePath = `qr-${Date.now()}-${file.name}`;
+            const { error: uploadError } = await supabaseClient
+                .storage
+                .from('qr-code')
+                .upload(filePath, file);
+
+            if (uploadError) {
+                alert("अपलोड अयशस्वी: " + uploadError.message);
+                return;
+            }
+
+            const { data: publicUrlData } = supabaseClient
+                .storage
+                .from('qr-code')
+                .getPublicUrl(filePath);
+
+            const { error: upsertError } = await supabaseClient
+                .from('settings')
+                .upsert({ key: 'qr_code_url', value: publicUrlData.publicUrl });
+
+            if (upsertError) {
+                alert("सेव्ह करताना त्रुटी: " + upsertError.message);
+                return;
+            }
+
+            await loadQrSetting();
+            alert('QR कोड यशस्वीरित्या अपडेट झाला. "देणगी" विभागात पाहा.');
+        }
+    </script>
+
+</body>
+</html>
